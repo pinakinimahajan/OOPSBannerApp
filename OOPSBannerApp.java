@@ -1,28 +1,34 @@
-public class OOPSBannerApp{
+public class OOPSBannerApp {
 
-    public static void main(String[] args) {
+    static class CharacterPattern {
+        private final char character;
+        private final String[] pattern;
 
-        String[] o = getO();
-        String[] p = getP();
-        String[] s = getS();
+        CharacterPattern(char character, String[] pattern) {
+            this.character = character;
+            this.pattern = pattern;
+        }
 
-        String[] banner = {
-            String.join(" ", o[0], o[0], p[0], s[0]),
-            String.join(" ", o[1], o[1], p[1], s[1]),
-            String.join(" ", o[2], o[2], p[2], s[2]),
-            String.join(" ", o[3], o[3], p[3], s[3]),
-            String.join(" ", o[4], o[4], p[4], s[4]),
-            String.join(" ", o[5], o[5], p[5], s[5]),
-            String.join(" ", o[6], o[6], p[6], s[6])
-        };
+        char getCharacter() {
+            return character;
+        }
 
-        for (String line : banner) {
-            System.out.println(line);
+        String[] getPattern() {
+            return pattern;
         }
     }
 
-    static String[] getO() {
-        return new String[]{
+    static CharacterPattern getPattern(char ch) {
+        for (CharacterPattern cp : patterns) {
+            if (cp.getCharacter() == ch) {
+                return cp;
+            }
+        }
+        return null;
+    }
+
+    static CharacterPattern[] patterns = {
+        new CharacterPattern('O', new String[]{
             "  *****  ",
             " *     * ",
             "*       *",
@@ -30,11 +36,8 @@ public class OOPSBannerApp{
             "*       *",
             " *     * ",
             "  *****  "
-        };
-    }
-
-    static String[] getP() {
-        return new String[]{
+        }),
+        new CharacterPattern('P', new String[]{
             " ******  ",
             " *     * ",
             " *     * ",
@@ -42,11 +45,8 @@ public class OOPSBannerApp{
             " *       ",
             " *       ",
             " *       "
-        };
-    }
-
-    static String[] getS() {
-        return new String[]{
+        }),
+        new CharacterPattern('S', new String[]{
             "****** ",
             " *      ",
             " *      ",
@@ -54,6 +54,28 @@ public class OOPSBannerApp{
             "      * ",
             " *    * ",
             "  ****  "
-        };
+        })
+    };
+
+    public static void main(String[] args) {
+
+        CharacterPattern o = getPattern('O');
+        CharacterPattern p = getPattern('P');
+        CharacterPattern s = getPattern('S');
+
+        String[] banner = new String[7];
+
+        for (int i = 0; i < 7; i++) {
+            banner[i] = new StringBuilder()
+                    .append(o.getPattern()[i]).append(" ")
+                    .append(o.getPattern()[i]).append(" ")
+                    .append(p.getPattern()[i]).append(" ")
+                    .append(s.getPattern()[i])
+                    .toString();
+        }
+
+        for (String line : banner) {
+            System.out.println(line);
+        }
     }
 }
