@@ -1,81 +1,84 @@
+import java.util.HashMap;
+import java.util.Map;
+
 public class OOPSBannerApp {
+    // Centralized storage for character patterns
+    private static final Map<Character, String[]> patternMap = new HashMap<>();
 
-    static class CharacterPattern {
-        private final char character;
-        private final String[] pattern;
+    static {
+        // Initialize patterns for 'O', 'P', 'S'
+        patternMap.put('O', new String[]{
+             "  *****  ",
 
-        CharacterPattern(char character, String[] pattern) {
-            this.character = character;
-            this.pattern = pattern;
-        }
-
-        char getCharacter() {
-            return character;
-        }
-
-        String[] getPattern() {
-            return pattern;
-        }
-    }
-
-    static CharacterPattern getPattern(char ch) {
-        for (CharacterPattern cp : patterns) {
-            if (cp.getCharacter() == ch) {
-                return cp;
-            }
-        }
-        return null;
-    }
-
-    static CharacterPattern[] patterns = {
-        new CharacterPattern('O', new String[]{
-            "  *****  ",
             " *     * ",
+
             "*       *",
+
             "*       *",
+
             "*       *",
+
             " *     * ",
-            "  *****  "
-        }),
-        new CharacterPattern('P', new String[]{
+
+            "  *****  "       });
+        patternMap.put('P', new String[]{
             " ******  ",
+
             " *     * ",
+
             " *     * ",
+
             " ******  ",
+
             " *       ",
+
             " *       ",
+
             " *       "
-        }),
-        new CharacterPattern('S', new String[]{
-            "****** ",
+
+
+        });
+        patternMap.put('S', new String[]{
+           "****** ",
+
             " *      ",
+
             " *      ",
+
             " ****** ",
+
             "      * ",
+
             " *    * ",
+
             "  ****  "
-        })
-    };
+
+  
+        });
+    }
 
     public static void main(String[] args) {
+        String word = "OOPS";
+        renderBanner(word.toUpperCase());
+    }
 
-        CharacterPattern o = getPattern('O');
-        CharacterPattern p = getPattern('P');
-        CharacterPattern s = getPattern('S');
+    /**
+     * Renders the word by retrieving patterns from the Map
+     * and assembling them line-by-line.
+     */
+    public static void renderBanner(String input) {
+        int patternHeight = 5; // Fixed height for all patterns
 
-        String[] banner = new String[7];
-
-        for (int i = 0; i < 7; i++) {
-            banner[i] = new StringBuilder()
-                    .append(o.getPattern()[i]).append(" ")
-                    .append(o.getPattern()[i]).append(" ")
-                    .append(p.getPattern()[i]).append(" ")
-                    .append(s.getPattern()[i])
-                    .toString();
-        }
-
-        for (String line : banner) {
-            System.out.println(line);
+        for (int i = 0; i < patternHeight; i++) {
+            StringBuilder lineOutput = new StringBuilder();
+            
+            for (char c : input.toCharArray()) {
+                if (patternMap.containsKey(c)) {
+                    // Append the i-th line of the current character's pattern
+                    lineOutput.append(patternMap.get(c)[i]).append("  ");
+                }
+            }
+            System.out.println(lineOutput.toString());
         }
     }
 }
